@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Yalda Night Letter ❤️</title>
+
+<style>
+:root {
+    --wine: #250812;
+    --berry: #4b1025;
+    --red: #8f203b;
+    --rose: #d66a7d;
+    --cream: #fff1dc;
+    --gold: #e7bd72;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--cream);
+    font-family: Georgia, serif;
+    background:
+        radial-gradient(ellipse at 50% 0%, #8f203b55, transparent 55%),
+        linear-gradient(155deg, #1a0610, #310b1a, #1c0711);
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .5;
+    background-image: radial-gradient(#f7dba7 1px, transparent 1.5px);
+    background-size: 47px 53px;
+}
+
+.container {
+    width: min(760px, calc(100% - 32px));
+    margin: auto;
+    padding: 45px 0 60px;
+    position: relative;
+}
+
+.topline {
+    text-align: center;
+    color: var(--gold);
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    font: 11px Arial;
+}
+
+h1 {
+    text-align: center;
+    font-weight: normal;
+    font-size: clamp(2.5rem, 8vw, 4.7rem);
+    margin: 18px 0 8px;
+    color: #ffe8c8;
+}
+
+.subtitle {
+    text-align: center;
+    color: #d9b9b4;
+    font: 13px Arial;
+    letter-spacing: .08em;
+}
+
+.fruit {
+    display: flex;
+    justify-content: center;
+    gap: 17px;
+    margin: 30px auto;
+    font-size: 2.5rem;
+}
+
+.divider {
+    text-align: center;
+    color: var(--gold);
+    margin: 25px;
+}
+
+.intro {
+    text-align: center;
+    max-width: 560px;
+    margin: auto;
+    color: #f2d9d1;
+    font-size: 1.08rem;
+    line-height: 1.8;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+    display: grid;
+    place-items: center;
+    margin: 35px auto 15px;
+    min-height: 235px;
+}
+
+.envelope {
+    width: min(330px, 82vw);
+    height: 205px;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid #e7bd7290;
+    border-radius: 5px;
+    background: linear-gradient(145deg, #8c1d39, #551126);
+    box-shadow: 0 22px 60px #0006;
+    transition: transform .25s;
+    outline: none;
+}
+
+.envelope:hover {
+    transform: translateY(-4px);
+}
+
+.flap {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 58%;
+    transform-origin: top;
+    transition: transform .75s ease;
+    background: linear-gradient(135deg, #b13b53, #77172f);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.seal {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f2d18d, #a66a34);
+    color: #521323;
+    font-size: 22px;
+    transition: opacity .3s;
+}
+
+.envelope-label {
+    position: absolute;
+    bottom: 22px;
+    width: 100%;
+    text-align: center;
+    font: 12px Arial;
+    letter-spacing: .16em;
+    color: #ffe5c2;
+    text-transform: uppercase;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.hint {
+    text-align: center;
+    color: #cdaeb0;
+    font: 12px Arial;
+}
+
+/* LETTER */
+
+.letter {
+    display: none;
+    opacity: 0;
+    transform: translateY(12px);
+    background: linear-gradient(145deg, #fff4e4, #f6e3ce);
+    color: #4a1a25;
+    border: 1px solid #d8b77d;
+    border-radius: 5px;
+    padding: clamp(24px, 6vw, 48px);
+    margin: 30px auto 0;
+    box-shadow: 0 24px 70px #0006;
+    line-height: 1.85;
+    transition: opacity .7s, transform .7s;
+}
+
+.letter.visible {
+    display: block;
+}
+
+.letter.reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.eyebrow {
+    color: #9a4a51;
+    text-align: center;
+    font: 10px Arial;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #711b32;
+    font-weight: normal;
+    font-size: 2.3rem;
+    margin: 10px 0 25px;
+}
+
+.letter p {
+    margin-bottom: 18px;
+    font-size: 1.04rem;
+}
+
+.signoff {
+    margin-top: 30px;
+    color: #711b32;
+    font-style: italic;
+    font-size: 1.15rem;
+}
+
+.heartline {
+    text-align: center;
+    color: #a22d49;
+    margin-top: 25px;
+}
+
+.reopen {
+    display: none;
+    margin: 20px auto;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    padding: 10px 20px;
+    background: transparent;
+    color: var(--cream);
+    cursor: pointer;
+}
+
+.close-note {
+    text-align: center;
+    color: #d9b9b4;
+    font: 11px Arial;
+    margin-top: 30px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="container">
+
+    <div class="topline">
+        The longest night · The warmest love
+    </div>
+
+    <h1>Shab-e Yalda</h1>
+
+    <div class="subtitle">
+        A little celebration of light, warmth, and us
+    </div>
+
+    <div class="fruit">
+        <span>🍉</span>
+        <span>✦</span>
+        <span>🍎</span>
+        <span>✦</span>
+        <span>🌙</span>
+    </div>
+
+    <div class="divider">✧</div>
+
+    <p class="intro">
+        I'm so sorry to be late my Love,
+        I hope you forgive me with that kind heart of yours
+        here's a heartful letter I wrote for you
+    </p>
+
+    <div class="envelope-area">
+
+        <button
+            class="envelope"
+            id="envelope"
+            type="button"
+            aria-label="Open your Yalda love letter"
+            aria-expanded="false"
+            aria-controls="letter"
+        >
+
+            <span class="flap"></span>
+            <span class="seal">♥</span>
+
+            <span class="envelope-label">
+                A letter for you · Tap to open
+            </span>
+
+        </button>
+
+    </div>
+
+    <p class="hint" id="hint">
+        Tap the envelope to read your letter
+    </p>
+
+    <article class="letter" id="letter" aria-hidden="true">
+
+        <div class="eyebrow">
+            A note beneath the Yalda moon
+        </div>
+
+        <h2>My Beloved Dear Fateme,</h2>
+
+        <p>
+            Tonight is the longest night of the year — a night
+             when people gather to make the darkness feel shorter
+             with laughter, stories, and sweet moments. But to me,
+             the loveliest part of Yalda is having a reason to think
+             of you and remember just how precious your presence
+             is in my life.
+        </p>
+
+        <p>
+            Before you I used to dislike Yalda but eversince I found you,
+             I just can't wait for another Yalda and the next... 
+             I really want to spend the rest of my Yalda's with you,
+             to see you in those sexy red dresses in person... 
+        </p>
+
+        <p>
+            Maybe distance won't always let us celebrate this night
+             side by side, surrounded by candlelight and ruby-red
+             pomegranate seeds. But no distance can lessen the
+             closeness and affection we share. You're one of those
+             rare people who can bring warmth and colour to even
+             the most ordinary days, no matter how far away you are.
+        </p>
+
+        <p>
+            If I could make one Yalda wish, it would be for more
+             nights with you — more little traditions that become ours,
+             more memories to look back on, and more mornings where
+             the first thing I get to do is remind you how loved you are.
+        </p>
+
+        <p>
+            Happy Yalda, my love. I hope that in the years to come,
+             we'll celebrate this night together — not just through
+             messages and calls, but side by side.
+        </p>
+
+        <p>
+            And when the longest night finally gives way to morning,
+             I hope you remember that you are the brightest
+             part of my world.
+        </p>
+
+        <p class="signoff">
+            With all my love,<br>
+            Always yours,
+            Pari ♥
+        </p>
+
+        <div class="heartline">
+            ✦ ♥ ✦
+        </div>
+
+    </article>
+
+    <button class="reopen" id="reopen" type="button">
+        Close the letter
+    </button>
+
+    <p class="close-note">
+        May every long night lead us to a brighter morning.
+    </p>
+
+</main>
+
+<script>
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const hint = document.getElementById("hint");
+const reopen = document.getElementById("reopen");
+
+let isOpen = false;
+
+function setOpen(next) {
+
+    isOpen = next;
+
+    envelope.classList.toggle("open", isOpen);
+
+    envelope.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+    if (isOpen) {
+
+        letter.classList.add("visible");
+        letter.setAttribute("aria-hidden", "false");
+
+        hint.textContent =
+            "A little Yalda wish, just for you";
+
+        reopen.style.display = "block";
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+
+                letter.classList.add("reveal");
+
+                letter.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            });
+        });
+
+    } else {
+
+        letter.classList.remove("reveal");
+
+        letter.setAttribute("aria-hidden", "true");
+
+        hint.textContent =
+            "Tap the envelope to read your letter";
+
+        reopen.style.display = "none";
+
+        setTimeout(() => {
+
+            if (!isOpen) {
+                letter.classList.remove("visible");
+            }
+
+        }, 700);
+
+        envelope.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }
+}
+
+envelope.addEventListener("click", () => {
+    setOpen(!isOpen);
+});
+
+reopen.addEventListener("click", () => {
+    setOpen(false);
+});
+</script>
+
+</body>
+</html>
